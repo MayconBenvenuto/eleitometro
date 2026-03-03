@@ -3,10 +3,11 @@
 import { BarChart3, User, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import type { Cargo } from "@/lib/mock-data"
+import type { Cargo } from "@/lib/types"
+import { CARGOS } from "@/lib/types"
 import { useState } from "react"
 
-const cargos: Cargo[] = ["Presidente", "Governador", "Senador/Deputado", "Prefeito"]
+const cargos = CARGOS
 
 interface DashboardHeaderProps {
   cargoAtivo: Cargo

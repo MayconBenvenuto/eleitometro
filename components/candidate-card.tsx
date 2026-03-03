@@ -1,15 +1,15 @@
-import { TrendingUp, TrendingDown } from "lucide-react"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { TrendingUp, TrendingDown, Minus } from "lucide-react"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
-import type { Candidato } from "@/lib/mock-data"
+import type { CandidatoResponse } from "@/lib/types"
 
 interface CandidateCardProps {
-  candidato: Candidato
+  candidato: CandidatoResponse
   posicao: number
 }
 
 export function CandidateCard({ candidato, posicao }: CandidateCardProps) {
-  const { nome, partido, score, sentimento, tendencia, variacao } = candidato
+  const { nome, partido, score, sentimento, tendencia, variacao, fotoUrl } = candidato
   const iniciais = nome
     .split(" ")
     .map((n) => n[0])
@@ -34,6 +34,7 @@ export function CandidateCard({ candidato, posicao }: CandidateCardProps) {
 
       {/* Avatar */}
       <Avatar className="h-11 w-11 shrink-0">
+        {fotoUrl && <AvatarImage src={fotoUrl} alt={nome} />}
         <AvatarFallback className="bg-blue-950/10 text-sm font-semibold text-blue-950">
           {iniciais}
         </AvatarFallback>
@@ -90,13 +91,19 @@ export function CandidateCard({ candidato, posicao }: CandidateCardProps) {
         <div
           className={cn(
             "flex items-center gap-0.5 text-xs font-medium",
-            tendencia === "up" ? "text-emerald-600" : "text-rose-600"
+            tendencia === "up"
+              ? "text-emerald-600"
+              : tendencia === "down"
+                ? "text-rose-600"
+                : "text-slate-400"
           )}
         >
           {tendencia === "up" ? (
             <TrendingUp className="h-3.5 w-3.5" />
-          ) : (
+          ) : tendencia === "down" ? (
             <TrendingDown className="h-3.5 w-3.5" />
+          ) : (
+            <Minus className="h-3.5 w-3.5" />
           )}
           <span>{variacao.toFixed(1)}%</span>
         </div>
