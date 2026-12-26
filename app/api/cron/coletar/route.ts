@@ -14,13 +14,12 @@ export async function POST(request: NextRequest) {
     const authHeader = request.headers.get("authorization")
     const cronSecret = process.env.CRON_SECRET
 
-    if (cronSecret && cronSecret !== "YOUR_CRON_SECRET_TOKEN") {
-      if (authHeader !== `Bearer ${cronSecret}`) {
-        return NextResponse.json(
-          { error: "Não autorizado" },
-          { status: 401 }
-        )
-      }
+    // Sem segredo configurado a coleta fica fechada
+    if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
+      return NextResponse.json(
+        { error: "Não autorizado" },
+        { status: 401 }
+      )
     }
 
     console.log("[CRON] Iniciando coleta automatizada...")
@@ -43,7 +42,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// GET também funciona (para teste manual no browser)
+// O Vercel Cron chama por GET, com o mesmo CRON_SECRET
 export async function GET(request: NextRequest) {
   return POST(request)
 }
